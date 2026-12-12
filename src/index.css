@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    font-family: "Vazirmatn", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-size: 16px;
+    line-height: 1.7;
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+}
+
+.font-mono-tabular {
+  font-family: "JetBrains Mono", "Plus Jakarta Sans", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Smooth animated SVG drone flight & spinning rotors */
+@keyframes skynest-drone-cruise {
+  0% {
+    transform: translate3d(-14vw, 8px, 0) rotate(-1.5deg);
+  }
+  25% {
+    transform: translate3d(18vw, -10px, 0) rotate(1deg);
+  }
+  50% {
+    transform: translate3d(52vw, 4px, 0) rotate(1.5deg);
+  }
+  75% {
+    transform: translate3d(20vw, 12px, 0) rotate(-1deg);
+  }
+  100% {
+    transform: translate3d(-14vw, 8px, 0) rotate(-1.5deg);
+  }
+}
+
+@keyframes skynest-drone-bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
+@keyframes skynest-rotor-spin {
+  0% {
+    transform: scaleX(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scaleX(0.18);
+    opacity: 0.45;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0.92;
+  }
+}
+
+.animate-drone-cruise {
+  animation: skynest-drone-cruise 22s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+  will-change: transform;
+}
+
+.animate-drone-bob {
+  animation: skynest-drone-bob 3.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-rotor {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: skynest-rotor-spin 0.14s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-drone-cruise,
+  .animate-drone-bob,
+  .animate-rotor {
+    animation: none !important;
+  }
+}
+
+/* Clean Print / PDF layout */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-container {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    margin: 0 !important;
+    padding: 24px !important;
+    max-width: 100% !important;
+  }
+}

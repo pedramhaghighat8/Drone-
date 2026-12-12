@@ -1,0 +1,6 @@
+{
+  "name": "SkyNest — اسکای‌نست",
+  "description": "خدمات کرایه‌ی درون تخصصی همراه با اپراتور دارای مجوز در تورنتو — کار در ارتفاع، بدون داربست و خطر.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
